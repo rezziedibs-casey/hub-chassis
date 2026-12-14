@@ -1,0 +1,44 @@
+# Chassis default stratum pack — software
+pack: software
+spec_version: 2.0.0
+
+strata:
+  - id: intent
+    concern: why this exists, what it is for, what would make it a failure
+    cadence: quarterly
+    kinds: [goal, non_goal, constraint, success_measure, principle]
+    authority_default: decide
+
+  - id: structure
+    concern: what the parts are and who owns them
+    cadence: monthly
+    kinds: [module, service, component, package, owner, interface]
+    authority_default: mutate
+
+  - id: tech
+    concern: what it is built from, at which versions, and why that choice
+    cadence: weekly
+    kinds: [language, framework, library, service, infra, tool, dataset]
+    authority_default: mutate
+
+  - id: ops
+    concern: how work actually moves — build, test, review, release, incident
+    cadence: weekly
+    kinds: [pipeline, workflow, runbook, gate, role]
+    authority_default: mutate
+
+  - id: state
+    concern: what is true right now — deploys, incidents, load, open risks
+    cadence: daily
+    kinds: [deployment, incident, metric, risk, obligation, unknown]
+    authority_default: mutate
+
+  - id: evolution
+    concern: what we decided, what we learned, what we killed
+    cadence: on_event
+    kinds: [decision, learning, proposal, deprecation]
+    authority_default: propose
+
+notes: |
+  Start with intent and structure only. Add a stratum when its concern has
+  real nodes and someone opens it. Delete a stratum nobody reads.

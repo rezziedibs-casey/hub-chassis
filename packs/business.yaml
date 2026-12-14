@@ -1,0 +1,52 @@
+# Chassis default stratum pack — business / venture
+pack: business
+spec_version: 2.0.0
+
+strata:
+  - id: intent
+    concern: mission, thesis, non-goals, definition of winning
+    cadence: quarterly
+    kinds: [thesis, goal, non_goal, constraint, success_measure]
+    authority_default: decide
+
+  - id: offer
+    concern: what is sold, to whom, at what price, on what terms
+    cadence: monthly
+    kinds: [product, service, segment, price, contract, channel]
+    authority_default: mutate
+
+  - id: engine
+    concern: how customers arrive, get served, and stay
+    cadence: weekly
+    kinds: [flow, campaign, funnel_stage, delivery_step, retention_loop]
+    authority_default: mutate
+
+  - id: org
+    concern: who is accountable, with what capacity
+    cadence: monthly
+    kinds: [role, person, agent, capability, commitment]
+    authority_default: mutate
+
+  - id: finance
+    concern: cash in, cash out, runway, obligations
+    cadence: weekly
+    kinds: [revenue_stream, cost, obligation, forecast, account]
+    authority_default: propose
+
+  - id: state
+    concern: live numbers, open risks, things due
+    cadence: daily
+    kinds: [metric, risk, deadline, unknown]
+    authority_default: mutate
+
+  - id: evolution
+    concern: bets made, bets killed, lessons paid for
+    cadence: on_event
+    kinds: [decision, learning, proposal, bet, kill]
+    authority_default: propose
+
+notes: |
+  A holding structure adds one stratum per operating unit plus a `capital`
+  stratum above them all, whose nodes are the child chassis themselves.
+  Finance defaults to propose because it is the layer most easily corrupted
+  by an optimistic agent.

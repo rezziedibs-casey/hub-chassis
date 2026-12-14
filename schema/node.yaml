@@ -1,0 +1,42 @@
+# Chassis node schema — v2.0.0
+# Every node in every stratum uses this shape. Unknown fields are a bug;
+# missing optional fields are fine.
+
+node:
+  required:
+    id: "<stratum>:<slug>  — stable forever. Renaming an id is a supersedes, not an edit."
+    kind: "one of the stratum's declared kinds"
+    stratum: "which stratum owns this node (L1: exactly one)"
+    name: "human-readable, under 60 chars"
+    status: "active | proposed | deprecated | unknown"
+    confidence: "verified | inferred | claimed"
+    why: "one line: what this serves. If you cannot write it, the node is orphaned (L3)."
+
+  optional:
+    owner: "person, role, agent or team accountable for it"
+    tags: []
+    relations:
+      - type: "closed set — see edge vocabulary"
+        to: "<node-id>"
+        note: "optional one-liner"
+    valid_from: "YYYY-MM-DD — when this became true in the world"
+    valid_to: "YYYY-MM-DD | null — set means invalidated, never deleted (L6)"
+    observed_at: "YYYY-MM-DD — when an agent last checked it against reality"
+    source: "the artifact it was read from: a file path, a URL, a meeting, a ledger"
+    stamped_by: "surface:agent:session"
+
+edge_types:
+  within_stratum: [dependsOn, contains, triggers, produces, feeds]
+  across_strata: [realizes, constrains, ownedBy, conflictsWith, measuredBy]
+  temporal: [supersedes, derivedFrom, invalidates]
+
+confidence_rules:
+  verified: "an agent opened the artifact and checked"
+  inferred: "guessed from a filename, a memory, or a pattern"
+  claimed: "a human said it and nobody checked"
+
+reconcile_rules:
+  - "observed_at older than the stratum cadence => stale: lower confidence, emit drift event"
+  - "node with no `why` and no path to intent => orphan: flag, do not auto-delete"
+  - "node with no owner => advisory only, unless the stratum declares it a law"
+  - "two nodes with the same fact in different strata => L1 violation: pick one home, reference from the other"
