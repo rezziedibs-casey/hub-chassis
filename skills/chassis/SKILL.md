@@ -7,7 +7,7 @@ description: Navigate, bootstrap or maintain a project chassis — the multi-lay
 
 A `chassis/` folder at a project root is that project's shared memory across every agent and surface. It cuts the project into **strata** (layers earned per project, never a fixed list), each holding a graph of typed **nodes** and **edges**, linked across strata by **anchors**.
 
-Canonical spec: `rezziedibs-casey/hub-chassis` — `SPEC.md` v2.0.0.
+Canonical spec: `rezziedibs-casey/hub-chassis` — `SPEC.md` v2.1.0.
 
 ## When to use this skill
 
@@ -86,3 +86,13 @@ Triggers, in priority order: on write, on cadence tick, when a human says "check
 - Never fabricate intent. An invented goal makes everything downstream look reasonable while it is wrong.
 - Never bootstrap from memory. The folder wins; disagreement is a drift event.
 - Log friction whenever the chassis cost you time it should not have. Zero friction lines means nobody is reading it.
+
+## Law 11 — the one that bites hardest
+
+Before asserting a thing does not exist, check the place it would exist. A remote repo, a device workspace and your own memory are three different places.
+
+- A **directory listing is not a read.** Knowing a file's name and size tells you nothing about its content.
+- **Never overwrite a file you have not read.** A whole-file write performed from memory is a guess wearing confidence. When an API demands a blob SHA, that is machinery enforcing this law — treat the refusal as a gift.
+- **"I have no record of this" describes your memory, not the world.** Say what you checked, not what you failed to find.
+
+Both halves matter. A fact drafted and left on one device is a fact the organisation does not have; a fact overwritten without reading is a fact the organisation has lost.
