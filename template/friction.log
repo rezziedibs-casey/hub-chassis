@@ -1,0 +1,9 @@
+# friction — append only
+# Log a line whenever the chassis cost you time it should not have: a stratum
+# that was the wrong cut, a node id you could not find, a field nobody uses,
+# a bootstrap step that was impossible.
+#
+# This is the only honest signal that the protocol is being used. Zero friction
+# lines means nobody is reading it. Monthly, friction becomes a version bump.
+#
+# format: <iso8601> | <surface:agent:session> | <what cost time> | <suggested fix>

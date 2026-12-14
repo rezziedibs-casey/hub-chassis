@@ -1,0 +1,20 @@
+# stratum: intent
+# Concern: why this exists. Cadence: quarterly. Highest authority required.
+# NEVER fabricate this stratum. If the purpose is not stated in the project's
+# own artifacts, leave status: unknown and ask one question.
+
+nodes: []
+
+# Example — delete once real nodes exist:
+# - id: intent:goal-<slug>
+#   kind: goal
+#   stratum: intent
+#   name: <short name>
+#   status: active
+#   confidence: claimed        # a human said it, nobody verified
+#   why: <what it serves; for intent, the thesis>
+#   valid_from: <YYYY-MM-DD>
+#   valid_to: null
+#   observed_at: <YYYY-MM-DD>
+#   source: <where you read it>
+#   stamped_by: <surface:agent:session>

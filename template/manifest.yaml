@@ -1,0 +1,41 @@
+# Chassis manifest — the machine-readable signpost. Third file an agent reads.
+spec_version: 2.0.0
+project: <name>
+pack_seed: software        # software | business | none
+created: <YYYY-MM-DD>
+
+strata:
+  - id: intent
+    file: strata/intent.yaml
+    concern: why this exists
+    cadence: quarterly
+    last_reconciled: null
+    authority:
+      phone: decide
+      desktop: decide
+      scout: propose
+      iris: propose
+      subagent: propose
+
+  - id: structure
+    file: strata/structure.yaml
+    concern: the parts and who owns them
+    cadence: monthly
+    last_reconciled: null
+    authority:
+      phone: mutate
+      desktop: mutate
+      scout: propose
+      iris: propose
+      subagent: propose
+
+# Strata deliberately absent until they earn a file (L2).
+# Three unmapped items sharing a concern = evidence a stratum is due.
+unmapped:
+  - <a real thing with no home yet, one line>
+
+scorecards:
+  law: []                  # violations block a write
+  advisory: []             # violations emit a drift event only
+
+authority_levels: [read, propose, mutate, decide]

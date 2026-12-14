@@ -1,0 +1,8 @@
+# events — append only. Never edit or reorder a line. Never delete.
+# format: <iso8601> | <surface:agent:session> | <node-id or scope> | <action> | <reason>
+#
+# actions: created | updated | invalidated | proposed | decided | reconciled
+#          | drift | orphan | friction | bootstrapped
+# One line per mutation. This is L5.
+
+<timestamp> | <surface:agent:session> | chassis | bootstrapped | first touch, no chassis existed

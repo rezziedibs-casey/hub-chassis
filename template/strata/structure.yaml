@@ -1,0 +1,6 @@
+# stratum: structure
+# Concern: what the parts are and who owns them. Cadence: monthly.
+# Seed this from the probe: directory tree, package manifests, org chart,
+# contract list. Mark anything you could not confirm as status: unknown.
+
+nodes: []
