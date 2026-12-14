@@ -2,7 +2,7 @@
 
 **A portable, multi-layered, graph-shaped memory for any project. Written for agents first, humans second.**
 
-Version 2.0.0 · 14 Dec 2026 · supersedes *project-protocol v1*
+Version 2.1.0 · 14 Dec 2026 · supersedes *project-protocol v1*
 
 ---
 
@@ -22,7 +22,7 @@ The chassis is not documentation. Documentation explains the project to someone 
 
 ---
 
-## 2. The ten laws
+## 2. The eleven laws
 
 **L1 — One truth, one home.**
 Every fact lives in exactly one node. Other places *reference* it, never copy it. Two homes means two truths means rot.
@@ -53,6 +53,17 @@ The first thing any agent does on any project it touches is check for a chassis.
 
 **L10 — The chassis is a node too.**
 The spec has a version, the instance pins it, and the chassis improves through a friction log. A protocol that never changes is a protocol nobody uses.
+
+**L11 — Absence of evidence is not evidence of absence.**
+Before asserting that a thing does not exist, check the place it would exist. A remote repo, a device workspace and an agent's memory are three different places, and an object can live in one and not the others. "I have no record of this" describes your memory, not the world.
+
+Three corollaries, each earned from a real incident on 2026-12-14:
+
+- **Write it home the moment it is true.** A fact drafted and left on one device is a fact the organisation does not have. Twelve days of unpushed conventions were reinvented slightly wrong.
+- **Read the file before you replace the file.** An overwrite performed from memory is a guess wearing confidence. `create_or_update_file` demanding a blob SHA is this law enforced by machinery; treat a stale-SHA refusal as a gift.
+- **A directory listing is not a read.** Knowing a file exists, or that a repo has no commits, tells you nothing about content in either direction.
+
+L11 is what makes L8 survivable. L8 says the files are the memory; L11 says you must actually consult all of them, and keep them where every surface can.
 
 ---
 
@@ -294,7 +305,7 @@ An ephemeral contribution is still a contribution. A thing said out loud to a vo
 
 **The canonical copy is in git, on the remote.** Not on a device.
 
-The reason is empirical: a scout lost access to a calendar for days because the only copy of the truth lived on a sleeping phone. A device sleeps. A remote does not.
+The reason is empirical: a scout lost access to a calendar for days because the only copy of the truth lived on a sleeping phone. A device sleeps. A remote does not. And a workspace folder that was never pushed is a memory only one agent has, which L11 says is not a memory, it is a rumour.
 
 Git gives the chassis four things no folder on a device gives it:
 
@@ -303,11 +314,13 @@ Git gives the chassis four things no folder on a device gives it:
 3. **Offline tolerance.** A scout with no signal commits locally and pushes when it finds a bar.
 4. **Zero-friction legibility.** Plain text, readable by every agent, no API, no token dance.
 
-### Two rules that keep it alive
+### Three rules that keep it alive
 
 **Merge-friendly storage.** One node per block, keys in deterministic order, event log append-only, no reformatting passes. Otherwise two agents editing the same state file fight forever and the loser's work evaporates.
 
 **Spec and instance are separate repos.** The laws, the edge vocabulary and the default packs live in this hub (`hub-chassis`). Each project carries its own strata and pins a spec version in its manifest. When the spec improves, projects upgrade deliberately rather than discovering mid-task that the ground moved.
+
+**Ledgers split by cadence, never by topic.** Rules, inventory and live occupancy are three different churn rates sharing one account. Mixing them guarantees a conflict on the highest-churn one. See `hub-conventions` for the split.
 
 ### Where the chassis sits
 
@@ -369,6 +382,8 @@ Monthly, or when the friction log gets long enough to hurt.
 
 A spec change must answer one question before it is accepted: **which friction line in which project proves this is needed?** A protocol improvement with no friction behind it is a relitigation.
 
+Additive laws take a minor bump even though they touch the spec, because no instance has to change to remain valid. 2.1.0 added L11 this way: nothing written under 2.0.0 is wrong today, but every agent should now obey the new law.
+
 ---
 
 ## 12. Prior art map
@@ -398,3 +413,4 @@ Nothing here was invented from nothing. What was taken, and from where:
 2. **Query layer.** Once strata exceed a handful, agents will want to ask the graph questions rather than read files. A tiny local index, or a script answering `why <node>` and `blast-radius <node>`?
 3. **Multi-project view.** For a holding structure, the parent chassis's `structure` stratum is a graph of child chassis. How does a parent read a child it does not own, and who arbitrates a conflict between two children?
 4. **Cost of honesty.** `confidence: inferred` everywhere is accurate and unreadable. Where is the line between a useful chassis and an audit document?
+5. **The hub's own chassis.** `hub-chassis` describes chassis for projects but the hub itself is a project with strata. Should the hub carry its own `chassis/` folder, making the spec self-hosting? Deferred until `hub-work` has enough history to be worth graphing.

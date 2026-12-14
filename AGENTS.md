@@ -9,7 +9,7 @@ Before doing anything else, check for a `chassis/` folder at the project root.
 - **It exists** → read `chassis/nav.md`, then `chassis/manifest.yaml`, then exactly one stratum file relevant to your task. Stop there. Do not read all strata.
 - **It does not exist** → create it. Do not ask permission. Follow the bootstrap ritual in `SPEC.md` §7, copy from `template/`, then report in one line what you created.
 
-## The ten laws, in one line each
+## The eleven laws, in one line each
 
 1. **One truth, one home.** Reference a fact, never copy it.
 2. **Strata are earned.** A stratum exists only for a distinct stakeholder concern on a distinct cadence.
@@ -21,6 +21,7 @@ Before doing anything else, check for a `chassis/` folder at the project root.
 8. **The files are the memory.** Your own memory is a disposable cache. If it matters, write it before your session ends.
 9. **An unchassised repo is a bug.** Bootstrap it.
 10. **The chassis is a node too.** Log friction in `chassis/friction.log`. A protocol that never changes is a protocol nobody uses.
+11. **Absence of evidence is not evidence of absence.** Check the place the thing would exist before saying it does not. A directory listing is not a read. Never overwrite a file you have not read.
 
 ## Stamps and authority
 
@@ -33,3 +34,4 @@ Your rights are per stratum, declared in `chassis/manifest.yaml`: `read` < `prop
 - `confidence: verified` only if you checked the artifact. Otherwise `inferred` or `claimed`.
 - Never fabricate intent. If the purpose is not stated in the project, write `status: unknown` and ask one question.
 - Never bootstrap from memory of the project. Bootstrap from what is in the folder. If they disagree, the folder wins and you log a drift event.
+- Never report "nothing was destroyed" without having read what was there. See L11.

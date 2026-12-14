@@ -2,7 +2,7 @@
 
 **Chassis** — a portable, multi-layered, graph-shaped project memory. Written for agents first, humans second.
 
-Spec version: **2.0.0** (14 Dec 2026). Supersedes *project-protocol v1*.
+Spec version: **2.1.0** (14 Dec 2026). Supersedes *project-protocol v1*.
 
 ## What this repo is
 
@@ -19,7 +19,17 @@ The canonical home of the **spec**: the laws, the vocabulary, the stratum packs,
 | `packs/business.yaml` | Default strata for a venture, campaign or company. |
 | `schema/node.yaml` | Node and edge shape, including bitemporal fields. |
 | `template/` | Copy this into a project root to start a chassis. |
-| `CHANGELOG.md` | Spec version history and migrations. |
+| `CHANGELOG.md` | Spec version history and migrations, including the incidents that earned each law. |
+
+## Sibling hub repos
+
+The chassis is one of three hub ledgers. Do not mix them.
+
+| Repo | Answers |
+|---|---|
+| `hub-conventions` | **How** we work. `SEED.md` there is the 40-line version for standing instructions. |
+| `hub-registry` | **What exists** — repos, owners, status. |
+| `hub-work` | **Who is on what right now** — one YAML file per agent. |
 
 ## Adopting it
 
