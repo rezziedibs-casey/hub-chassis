@@ -2,7 +2,7 @@
 
 **Chassis** — a portable, multi-layered, graph-shaped project memory. Written for agents first, humans second.
 
-Spec version: **2.1.0** (14 Dec 2026). Supersedes *project-protocol v1*.
+Spec version: **2.2.0** (15 Dec 2026). Supersedes *project-protocol v1*.
 
 ## What this repo is
 
@@ -23,13 +23,14 @@ The canonical home of the **spec**: the laws, the vocabulary, the stratum packs,
 
 ## Sibling hub repos
 
-The chassis is one of three hub ledgers. Do not mix them.
+The chassis is one of four hub repos. Do not mix them.
 
 | Repo | Answers |
 |---|---|
-| `hub-conventions` | **How** we work. `SEED.md` there is the 40-line version for standing instructions. |
+| `hub-conventions` | **How** we work. `SEED.md` there is the ~45-line version for standing instructions. |
 | `hub-registry` | **What exists** — repos, owners, status. |
-| `hub-work` | **Who is on what right now** — one YAML file per agent. |
+| `hub-ledger` | **Who did what** — claims (`agents/`) and the record (`events/`). |
+| `hub-chassis` | this repo — how a project remembers itself. |
 
 ## Adopting it
 
@@ -43,3 +44,11 @@ Then run the bootstrap ritual in `SPEC.md` §7. Do not ask permission.
 ## The one-paragraph version
 
 Every project gets a `chassis/` folder at its root, and that folder is the project's shared memory. The chassis cuts the project into strata, one per stakeholder concern with its own change rhythm, and each stratum is a graph of typed nodes whose edges say what depends on what and whose anchors say why any of it exists. Nothing is copied, nothing is deleted, every change is an event stamped with who made it from which surface. Agents read three files and stop, write one node and log it, and may only change what the manifest says they may change. The canonical copy lives in git so a sleeping phone cannot lose the truth, and a scout cannot rewrite a goal without someone accepting it. Any agent that touches a project without a chassis builds one before it does anything else.
+
+## What 2.2.0 added
+
+- **§9.1** — the boundary between a project's `chassis/events.log` and the account's `hub-ledger`. Two records, never mirrored, joined by one rule: destructive actions emit a single summary line to the ledger.
+- **§4.2 / §7 step 0** — a chassis is earned by a project that outlives its session, not by every folder.
+- **§7 step 5** — bootstrap lands direct-to-main on `hub-*` repos, so the ritual stops contradicting the convention.
+- **§11.3** — the version line changes in the same commit as the content. Found as drift on this very file.
+- **§13** — open question 5 partly answered: `hub-ledger` carries its own chassis.
