@@ -2,7 +2,7 @@
 
 **A portable, multi-layered, graph-shaped memory for any project. Written for agents first, humans second.**
 
-Version 2.1.0 · 14 Dec 2026 · supersedes *project-protocol v1*
+Version 2.2.0 · 15 Dec 2026 · supersedes *project-protocol v1*
 
 ---
 
@@ -81,6 +81,7 @@ L11 is what makes L8 survivable. L8 says the files are the memory; L11 says you 
 | **Drift** | A difference between what the chassis declares and what the project actually is. |
 | **Reconcile** | The loop that finds drift and turns it into work items. |
 | **Friction** | Any point where the chassis cost an agent time it should not have. |
+| **Ledger** | The account-level record of who touched which repo. `hub-ledger`. Not a chassis file; see §9.1. |
 
 ---
 
@@ -123,6 +124,8 @@ Two starting packs. Neither is a mandate; both are a place to begin cutting.
 | `evolution` | Bets made, bets killed, lessons | on event |
 
 A holding company adds a stratum per operating unit plus one `capital` stratum above them all. A weekend script may keep only `intent` and `structure`.
+
+**Non-repo projects.** A chassis needs a git repo to be worth having, because its value is history plus cross-surface reach. A one-off task, a campaign week or a research question that will not outlive its session gets no folder; write it to notes and let it go. When it earns a repo, it earns a chassis.
 
 ### 4.3 The unmapped list
 
@@ -207,6 +210,7 @@ Never read all strata to do one job. This is the C4 discipline: descend only as 
 - Edit that one block. Never rewrite a whole file from memory.
 - Append one line to `chassis/events.log`: timestamp, actor stamp, node id, action, reason.
 - If the write touches a stratum above your authority, write to `chassis/proposals/` instead and stop.
+- If the write was **destructive**, also append one summary line to `hub-ledger`. See §9.1.
 
 ### 6.3 Diátaxis discipline
 
@@ -224,11 +228,14 @@ This is law nine, and it is the ritual.
 
 ### The ritual
 
+**Step 0 — Decide whether it earns a chassis.**
+The project must outlive the session and be reachable by more than one surface. A throwaway script or a one-week question does not. Skip, and say so in one line.
+
 **Step 1 — Probe (read-only, no writes).**
 Read the signposts that exist: `README`, `AGENTS.md`, `CLAUDE.md`, package manifests and lockfiles, `docker-compose`, CI config, `pyproject` / `package.json` / `go.mod`, directory tree to depth two, the last fifty commits, open issues and their labels, any `docs/` index. For a non-code project: the pitch deck, the ledger export, the org chart, the contract list, the last meeting notes.
 
 **Step 2 — Name the concerns.**
-From the probe, write down who cares about what, and what makes each group of facts change. Group them. Cut anything nobody will ever open.
+From the probe, write down who cares about what, and what makes each group of facts change. Group them. Cut anything nobody will ever open. Two or three strata is a normal answer for a small repo; six is a smell if nobody asked for six.
 
 **Step 3 — Seed the minimum.**
 Copy `template/` to `chassis/` and fill in:
@@ -243,8 +250,8 @@ Everything else stays **unmapped** until it earns a file. An empty stratum file 
 **Step 4 — Mark the gaps as nodes.**
 Every question the probe could not answer becomes a node with `status: unknown, confidence: inferred`. These are the first work items, and they are the most valuable thing the bootstrap produces.
 
-**Step 5 — Commit properly.**
-Branch `agent/<name>/chassis-bootstrap`, commit, open a pull request. The chassis obeys the same branching rules as the code, because it *is* part of the code.
+**Step 5 — Land it.**
+On a project repo: branch `agent/<name>/chassis-bootstrap`, commit, open a pull request. On a `hub-*` repo: direct to main is permitted by `hub-conventions`, because bootstrap ceremony on infra nobody is reviewing is friction with no safety gain. The chassis obeys its repo's branch rules, because it *is* part of the code.
 
 ### Two honesty rules
 
@@ -320,13 +327,31 @@ Git gives the chassis four things no folder on a device gives it:
 
 **Spec and instance are separate repos.** The laws, the edge vocabulary and the default packs live in this hub (`hub-chassis`). Each project carries its own strata and pins a spec version in its manifest. When the spec improves, projects upgrade deliberately rather than discovering mid-task that the ground moved.
 
-**Ledgers split by cadence, never by topic.** Rules, inventory and live occupancy are three different churn rates sharing one account. Mixing them guarantees a conflict on the highest-churn one. See `hub-conventions` for the split.
+**Ledgers split by cadence, never by topic.** Rules, inventory, and the account's record of work are three different churn rates sharing one account. Mixing them guarantees a conflict on the highest-churn one. See `hub-conventions` for the split.
 
 ### Where the chassis sits
 
 - **Code project:** `chassis/` at the repo root, beside `src/`. Same branch, same review, same CI.
 - **Non-code project:** the chassis *is* the repo. There is no code to keep it beside.
 - **Holding company:** one chassis per unit, one chassis above them whose `structure` stratum is a graph of the other chassis.
+
+### 9.1 The chassis and the hub ledger
+
+Two records exist, and confusing them corrupts both.
+
+| | `chassis/events.log` | `hub-ledger` |
+|---|---|---|
+| scope | one project | the whole account |
+| answers | *why did this node change* | *who touched which repo* |
+| unit | a node | a task |
+| reader | whoever works on this project | whoever is debugging the account |
+| lives in | the project repo | `hub-ledger` |
+
+**Never mirror them.** Copying node events into the ledger is a second home for the same fact (L1), and the copy is stale before it is read.
+
+**One edge joins them.** Any **destructive** action inside a project — `!delete`, `!force`, `!revert`, `!overwrite`, `!schema-drop` — emits exactly one summary line to `hub-ledger/events/`. An account-level black box must not be blind to a dropped database, and one line is cheap enough that agents will actually write it.
+
+**Claims are not chassis events.** The ledger's `agents/<name>.yaml` records intent to work, present tense. A chassis records what became true. A claim with no matching chassis event and no matching commit is how you spot a task that died mid-flight, and that gap is a feature of having two registers rather than one.
 
 ---
 
@@ -382,7 +407,9 @@ Monthly, or when the friction log gets long enough to hurt.
 
 A spec change must answer one question before it is accepted: **which friction line in which project proves this is needed?** A protocol improvement with no friction behind it is a relitigation.
 
-Additive laws take a minor bump even though they touch the spec, because no instance has to change to remain valid. 2.1.0 added L11 this way: nothing written under 2.0.0 is wrong today, but every agent should now obey the new law.
+Additive changes take a minor bump even though they touch the spec, because no instance has to change to remain valid. 2.1.0 added L11 this way. 2.2.0 added §9.1 and the non-repo exemption this way: nothing written under 2.1.0 is wrong today.
+
+**The version line must be changed in the same commit as the content.** A header that lags the body is drift the spec itself caused, and it was found on this file on 2026-12-15: the header said 2.1.0 while the changelog had no matching entry.
 
 ---
 
@@ -402,6 +429,7 @@ Nothing here was invented from nothing. What was taken, and from where:
 | **AGENTS.md** | The signpost convention, cascading global → repo → folder | Open convention, tens of thousands of repos |
 | **Diátaxis** | Reference-only files; never mix tutorial and reference | The standard for docs structure |
 | **A-MEM** | Memory notes that link and evolve | Recent agentic-memory research |
+| **Audit logs / black boxes** | Append-only, one actor per stream, gaps as signal | How every operations team reconstructs an incident |
 
 **What is genuinely new:** the combination, and that the same chassis fits a codebase and a company. Layered views, typed graphs and agent navigation are each solved elsewhere. Cross-surface identity and per-stratum authority, in one portable artifact, are not.
 
@@ -413,4 +441,5 @@ Nothing here was invented from nothing. What was taken, and from where:
 2. **Query layer.** Once strata exceed a handful, agents will want to ask the graph questions rather than read files. A tiny local index, or a script answering `why <node>` and `blast-radius <node>`?
 3. **Multi-project view.** For a holding structure, the parent chassis's `structure` stratum is a graph of child chassis. How does a parent read a child it does not own, and who arbitrates a conflict between two children?
 4. **Cost of honesty.** `confidence: inferred` everywhere is accurate and unreadable. Where is the line between a useful chassis and an audit document?
-5. **The hub's own chassis.** `hub-chassis` describes chassis for projects but the hub itself is a project with strata. Should the hub carry its own `chassis/` folder, making the spec self-hosting? Deferred until `hub-work` has enough history to be worth graphing.
+5. **The hub's own chassis.** *Partly answered 2026-12-15.* `hub-ledger` now carries a chassis with three earned strata, which proved the ritual works on a five-file repo and produced two real friction lines. `hub-chassis` and `hub-conventions` still do not. Do they earn one, or is a spec its own instance?
+6. **Phone-only limits.** Two hub operations need a desktop or a browser: renaming a repo, and anything requiring raw `PATCH` outside the MCP tool set. Discovered mid-task on 2026-12-15. Should the spec declare which operations need which surface, so agents stop discovering it by failing?
