@@ -5,16 +5,19 @@ description: Navigate, bootstrap or maintain a project chassis — the multi-lay
 
 # Chassis
 
-A `chassis/` folder at a project root is that project's shared memory across every agent and surface. It cuts the project into **strata** (layers earned per project, never a fixed list), each holding a graph of typed **nodes** and **edges**, linked across strata by **anchors**.
+A `chassis/` folder at a project root is that project's shared memory across every
+agent and surface. It cuts the project into **strata** (layers earned per project, never
+a fixed list), each holding a graph of typed **nodes** and **edges**, linked across
+strata by **anchors**.
 
 Canonical spec: `rezziedibs-casey/hub-chassis` — `SPEC.md` v2.2.0.
 
 ## When to use this skill
 
-- You are about to work on a project and there is no `chassis/` folder → bootstrap it (below). Do not ask permission.
-- You need to know what a project is, what is true now, or who owns what → tiered read.
-- You learned something durable about a project → write it to a stratum before your session ends.
-- You are asked to check, tidy, or reconcile a project → reconcile loop.
+- About to work on a project with no `chassis/` → bootstrap it. Do not ask permission.
+- Need to know what a project is, what is true now, who owns what → tiered read.
+- Learned something durable → write it to a stratum before the session ends.
+- Asked to check, tidy or reconcile → reconcile loop.
 
 ## The tiered read
 
@@ -31,17 +34,14 @@ Read in order, stop as soon as you have enough. Never read all strata for one jo
 2. Edit that one block. Never rewrite a file from memory.
 3. **After the write succeeds**, append one line to `chassis/events.log`:
    `<iso8601> | <surface:agent:session> | <node-id> | <action> | <reason>`
-4. If the stratum is above your authority, write `chassis/proposals/<date>-<slug>.md` instead and stop.
-5. If the action was **destructive** (`!delete !force !revert !overwrite !schema-drop`), also append one summary line to `hub-ledger/events/<UTC-date>/<agent>.log`.
+4. If the stratum is above your authority, write `chassis/proposals/<date>-<slug>.md`
+   instead and stop.
+5. If the action was **destructive** (`!delete !force !revert !overwrite
+   !schema-drop`), also append one summary line to `hub-ledger/events/<UTC-date>/<agent>.log`.
 
-An event written before its action is a prediction, not a record. If the action
-fails and the line stands, the ledger has fabricated history — which is worse than
-having none, because it will be trusted. Same rule for `hub-ledger`: claim before,
-event after.
-
-**Ordering beats intent here.** Drafting a log line while composing the commit it
-describes is faster and produces exactly this failure, so write the file first and
-the line second, never both at once.
+An event written before its action is a prediction, not a record. **Ordering beats
+intent:** drafting a log line while composing the commit it describes is faster and
+produces exactly that failure. Write the file, then write the line. Never both at once.
 
 ## Node format
 
@@ -64,7 +64,11 @@ the line second, never both at once.
   stamped_by: desktop:casey:s-4a1f
 ```
 
+`confidence` is the honesty field; `why` is the anchor. A node that cannot state its
+`why` is orphaned and law 3 fires.
+
 ## Edge vocabulary (closed set — do not invent types)
 
 Within a stratum: `dependsOn` `contains` `triggers` `produces` `feeds`
-Across strata: `realizes` `
+Across strata: `realizes` `constrains` `ownedBy` `conflictsWith` `measuredBy`
+Temporal
