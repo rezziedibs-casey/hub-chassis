@@ -1,5 +1,41 @@
 # Changelog
 
+## v2.2.0 — 2026-12-15 — the ledger boundary
+
+Sire separated two things that had been collapsing into one: a **roster** (who is
+busy now) and an **event tracker** (what was modified, by whom, when). The same
+prompt also asked whether a chassis belongs on every project or only some.
+
+**Added**
+- **§9.1 The chassis and the hub ledger.** A table of scope, question answered,
+  unit, reader and home. A rule against mirroring them (L1), and one edge that
+  joins them: a destructive action inside a project emits one summary line to
+  `hub-ledger`. Rationale — an account-level black box must not be blind to a
+  dropped database, and one line is cheap enough that agents will write it.
+- **§4.2 non-repo exemption** and **§7 step 0**: a chassis is earned by a project
+  that outlives its session and is reachable from more than one surface. A
+  one-week question gets notes, not a folder.
+- **§7 step 5** now branches on repo class: pull request on project repos,
+  direct-to-main on `hub-*`. The old wording contradicted `hub-conventions`, and
+  the contradiction was logged as friction during a real bootstrap.
+- **§11.3** the version line changes in the same commit as the body.
+- Prior-art row for audit logs and black boxes: append-only, one actor per stream,
+  gaps as signal.
+
+**Changed**
+- `hub-work` renamed to `hub-ledger` in every reference across the four hub repos.
+  The remote rename itself is **pending** — no `PATCH /repos` route exists from the
+  phone (see friction log in `hub-ledger/chassis/`).
+
+**Found while doing this.** `SPEC.md` declared v2.1.0 in its header while
+`CHANGELOG.md` had no 2.1.0 entry. The spec had drifted from its own history, which
+is exactly the failure L11 describes, committed by an agent that updated one file and
+not the other. Fixed here; the rule is now written down rather than trusted.
+
+**Proved by this release.** `hub-ledger` bootstrapped its own chassis under L9 and
+produced two genuine friction lines, both of which became §7 step 5 and §13.6. A
+protocol that generates its own amendments from real use is working as designed.
+
 ## v2.0.1 — 2026-12-14 — the hub incident
 
 Sire caught an agent confusing `hub-conventions` (rules) with a roster (facts),
