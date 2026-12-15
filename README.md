@@ -19,6 +19,7 @@ The canonical home of the **spec**: the laws, the vocabulary, the stratum packs,
 | `packs/business.yaml` | Default strata for a venture, campaign or company. |
 | `schema/node.yaml` | Node and edge shape, including bitemporal fields. |
 | `template/` | Copy this into a project root to start a chassis. |
+| `proposals/` | Changes an agent at or below `propose` authority is asking to make. |
 | `CHANGELOG.md` | Spec version history and migrations, including the incidents that earned each law. |
 
 ## Sibling hub repos
@@ -27,9 +28,9 @@ The chassis is one of four hub repos. Do not mix them.
 
 | Repo | Answers |
 |---|---|
-| `hub-conventions` | **How** we work. `SEED.md` there is the ~45-line version for standing instructions. |
+| `hub-conventions` | **How** we work. `SEED.md` there is the ~50-line version for standing instructions. |
 | `hub-registry` | **What exists** — repos, owners, status. |
-| `hub-ledger` | **Who did what** — claims (`agents/`) and the record (`events/`). |
+| `hub-ledger` | **Who did what** — claims (`agents/`) and the record (`events/`). Created as `hub-work`, renamed 2026-12-15; the old name is dead. |
 | `hub-chassis` | this repo — how a project remembers itself. |
 
 ## Adopting it
@@ -52,3 +53,10 @@ Every project gets a `chassis/` folder at its root, and that folder is the proje
 - **§7 step 5** — bootstrap lands direct-to-main on `hub-*` repos, so the ritual stops contradicting the convention.
 - **§11.3** — the version line changes in the same commit as the content. Found as drift on this very file.
 - **§13** — open question 5 partly answered: `hub-ledger` carries its own chassis.
+
+## Open in `proposals/`
+
+`2026-12-15-projections-emit-no-event.md` — law 5 taken literally makes a generated
+summary of the event log require a log line, which makes it stale, forever.
+`hub-ledger` hit it on day one. The proposal qualifies §5 rather than adding a law:
+a derived artifact carries a watermark and emits no event.
