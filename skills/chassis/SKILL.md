@@ -42,6 +42,26 @@ An event written before its action is a prediction, not a record. **Ordering bea
 intent:** drafting a line while composing the commit it describes is faster and produces
 exactly that failure. Write the file, then write the line. Never both at once.
 
+## Write and delete safety
+
+These exist because on 2026-12-15 an agent destroyed two files while writing the rules
+meant to prevent it, and lost two more lines by deleting a copy it had not read.
+
+- **Never overwrite a file you have not read this session.** Pass its returned SHA.
+- **Read back after every whole-file write and check the byte count.** A write can be
+  cut off mid-content and still report `succeeded` with a real commit SHA — the API
+  commits whatever arrives. The success response is not evidence of completeness.
+- **Keep one write under ~6KB.** Bigger file, write less of it or split it.
+- **Rotate an append-only register at ~8KB.** There is no append, so every append is a
+  whole-file rewrite, and a log past the safe write size can only be extended
+  destructively. Move whole segments to `archive/` unchanged, log it as `!archive`.
+- **Before deleting a file, read it.** A stale copy is not automatically a worse copy —
+  it can hold the only version of a line dropped upstream during a rewrite. Carry unique
+  content forward, then delete, then log the carry.
+- **A failed write is an event.** Retry it or report it; dropping it leaves a gap that
+  reads as nothing having happened.
+- **Never describe a fix you have not applied.** Say what you did, with the SHA.
+
 ## Node and edge shape
 
 See `references/schema.md`. Two fields do the heavy lifting: `confidence` is the honesty
