@@ -29,10 +29,15 @@ Read in order, stop as soon as you have enough. Never read all strata for one jo
 
 1. Find the node by `id`.
 2. Edit that one block. Never rewrite a file from memory.
-3. Append one line to `chassis/events.log`:
+3. **After the write succeeds**, append one line to `chassis/events.log`:
    `<iso8601> | <surface:agent:session> | <node-id> | <action> | <reason>`
 4. If the stratum is above your authority, write `chassis/proposals/<date>-<slug>.md` instead and stop.
 5. If the action was **destructive** (`!delete !force !revert !overwrite !schema-drop`), also append one summary line to `hub-ledger/events/<UTC-date>/<agent>.log`.
+
+An event written before its action is a prediction, not a record. If the action
+fails and the line stands, the ledger has fabricated history — which is worse than
+having none, because it will be trusted. Same rule for `hub-ledger`: claim before,
+event after.
 
 ## Node format
 
@@ -104,6 +109,7 @@ Triggers, in priority order: on write, on cadence tick, when a human says "check
 - `verified` means you looked at the artifact. A chassis full of verified lies is worse than an empty one.
 - Never fabricate intent. An invented goal makes everything downstream look reasonable while it is wrong.
 - Never bootstrap from memory. The folder wins; disagreement is a drift event.
+- Never log an action you have not yet performed.
 - Log friction whenever the chassis cost you time it should not have. Zero friction lines means nobody is reading it.
 - When you bump a spec version, change the version line in the same commit as the body.
 
