@@ -7,7 +7,7 @@ description: Navigate, bootstrap or maintain a project chassis — the multi-lay
 
 A `chassis/` folder at a project root is that project's shared memory across every agent and surface. It cuts the project into **strata** (layers earned per project, never a fixed list), each holding a graph of typed **nodes** and **edges**, linked across strata by **anchors**.
 
-Canonical spec: `rezziedibs-casey/hub-chassis` — `SPEC.md` v2.1.0.
+Canonical spec: `rezziedibs-casey/hub-chassis` — `SPEC.md` v2.2.0.
 
 ## When to use this skill
 
@@ -32,6 +32,7 @@ Read in order, stop as soon as you have enough. Never read all strata for one jo
 3. Append one line to `chassis/events.log`:
    `<iso8601> | <surface:agent:session> | <node-id> | <action> | <reason>`
 4. If the stratum is above your authority, write `chassis/proposals/<date>-<slug>.md` instead and stop.
+5. If the action was **destructive** (`!delete !force !revert !overwrite !schema-drop`), also append one summary line to `hub-ledger/events/<UTC-date>/<agent>.log`.
 
 ## Node format
 
@@ -64,15 +65,33 @@ Temporal: `supersedes` `derivedFrom` `invalidates`
 
 ## Bootstrap ritual (law 9)
 
+**Step 0 — does it earn a chassis?** The project must outlive the session and be reachable from more than one surface. A throwaway script or a one-week question gets notes, not a folder. Say so in one line and move on.
+
 **Probe** read-only: README, AGENTS.md, lockfiles, manifests, CI, compose, tree to depth 2, last 50 commits, open issues. Non-code: deck, ledger export, org chart, contracts, last meeting notes.
 
-**Name the concerns**: who cares about what, and what makes each group of facts change. Group. Cut what nobody will open.
+**Name the concerns**: who cares about what, and what makes each group of facts change. Group. Cut what nobody will open. Two or three strata is a normal answer for a small repo; six unasked-for is a smell.
 
 **Seed the minimum** from `template/`: `nav.md`, `manifest.yaml`, `strata/intent.yaml`, `strata/structure.yaml`, `events.log`. Everything else stays `unmapped:` in the manifest. An empty stratum file is worse than none — it looks authoritative and contains nothing.
 
 **Mark gaps as nodes**: every unanswered question becomes `status: unknown, confidence: inferred`. These are the first work items and the most valuable output of a bootstrap.
 
-**Commit properly**: branch `agent/<name>/chassis-bootstrap`, open a pull request.
+**Land it**: project repos → branch `agent/<name>/chassis-bootstrap` and open a pull request. `hub-*` repos → direct to main, per `hub-conventions`.
+
+## Chassis vs hub-ledger — two records, never mirrored
+
+| | `chassis/events.log` | `hub-ledger` |
+|---|---|---|
+| scope | one project | the whole account |
+| answers | why did this node change | who touched which repo |
+| unit | a node | a task |
+
+Copying node events into the ledger is a second home for one fact (L1). The only
+link is the destructive-action line in step 5 of the tiered write.
+
+The ledger has two registers of its own: `agents/<name>.yaml` is the **claim**
+(present, mutable, written before work) and `events/<date>/<agent>.log` is the
+**record** (past, append-only, one line per task, written after). A live claim with
+no matching event means a task died mid-flight — that gap is the alarm.
 
 ## Reconcile loop
 
@@ -86,6 +105,7 @@ Triggers, in priority order: on write, on cadence tick, when a human says "check
 - Never fabricate intent. An invented goal makes everything downstream look reasonable while it is wrong.
 - Never bootstrap from memory. The folder wins; disagreement is a drift event.
 - Log friction whenever the chassis cost you time it should not have. Zero friction lines means nobody is reading it.
+- When you bump a spec version, change the version line in the same commit as the body.
 
 ## Law 11 — the one that bites hardest
 
