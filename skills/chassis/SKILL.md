@@ -39,6 +39,10 @@ fails and the line stands, the ledger has fabricated history — which is worse 
 having none, because it will be trusted. Same rule for `hub-ledger`: claim before,
 event after.
 
+**Ordering beats intent here.** Drafting a log line while composing the commit it
+describes is faster and produces exactly this failure, so write the file first and
+the line second, never both at once.
+
 ## Node format
 
 ```yaml
@@ -63,62 +67,4 @@ event after.
 ## Edge vocabulary (closed set — do not invent types)
 
 Within a stratum: `dependsOn` `contains` `triggers` `produces` `feeds`
-Across strata: `realizes` `constrains` `ownedBy` `conflictsWith` `measuredBy`
-Temporal: `supersedes` `derivedFrom` `invalidates`
-
-`realizes` is the spine: it answers "why does this exist". `conflictsWith` is the most underused edge and saves the most money.
-
-## Bootstrap ritual (law 9)
-
-**Step 0 — does it earn a chassis?** The project must outlive the session and be reachable from more than one surface. A throwaway script or a one-week question gets notes, not a folder. Say so in one line and move on.
-
-**Probe** read-only: README, AGENTS.md, lockfiles, manifests, CI, compose, tree to depth 2, last 50 commits, open issues. Non-code: deck, ledger export, org chart, contracts, last meeting notes.
-
-**Name the concerns**: who cares about what, and what makes each group of facts change. Group. Cut what nobody will open. Two or three strata is a normal answer for a small repo; six unasked-for is a smell.
-
-**Seed the minimum** from `template/`: `nav.md`, `manifest.yaml`, `strata/intent.yaml`, `strata/structure.yaml`, `events.log`. Everything else stays `unmapped:` in the manifest. An empty stratum file is worse than none — it looks authoritative and contains nothing.
-
-**Mark gaps as nodes**: every unanswered question becomes `status: unknown, confidence: inferred`. These are the first work items and the most valuable output of a bootstrap.
-
-**Land it**: project repos → branch `agent/<name>/chassis-bootstrap` and open a pull request. `hub-*` repos → direct to main, per `hub-conventions`.
-
-## Chassis vs hub-ledger — two records, never mirrored
-
-| | `chassis/events.log` | `hub-ledger` |
-|---|---|---|
-| scope | one project | the whole account |
-| answers | why did this node change | who touched which repo |
-| unit | a node | a task |
-
-Copying node events into the ledger is a second home for one fact (L1). The only
-link is the destructive-action line in step 5 of the tiered write.
-
-The ledger has two registers of its own: `agents/<name>.yaml` is the **claim**
-(present, mutable, written before work) and `events/<date>/<agent>.log` is the
-**record** (past, append-only, one line per task, written after). A live claim with
-no matching event means a task died mid-flight — that gap is the alarm.
-
-## Reconcile loop
-
-Per stratum: read what is declared, read what the project actually is, diff. Drift becomes an event plus a work item. Staleness lowers `confidence` and marks `observed_at` overdue. Never auto-fix upward: state may self-update, structure-vs-tech disagreement files a proposal, an orphan flags and stops.
-
-Triggers, in priority order: on write, on cadence tick, when a human says "check the chassis", before any task that will mutate a stratum.
-
-## Honesty rules
-
-- `verified` means you looked at the artifact. A chassis full of verified lies is worse than an empty one.
-- Never fabricate intent. An invented goal makes everything downstream look reasonable while it is wrong.
-- Never bootstrap from memory. The folder wins; disagreement is a drift event.
-- Never log an action you have not yet performed.
-- Log friction whenever the chassis cost you time it should not have. Zero friction lines means nobody is reading it.
-- When you bump a spec version, change the version line in the same commit as the body.
-
-## Law 11 — the one that bites hardest
-
-Before asserting a thing does not exist, check the place it would exist. A remote repo, a device workspace and your own memory are three different places.
-
-- A **directory listing is not a read.** Knowing a file's name and size tells you nothing about its content.
-- **Never overwrite a file you have not read.** A whole-file write performed from memory is a guess wearing confidence. When an API demands a blob SHA, that is machinery enforcing this law — treat the refusal as a gift.
-- **"I have no record of this" describes your memory, not the world.** Say what you checked, not what you failed to find.
-
-Both halves matter. A fact drafted and left on one device is a fact the organisation does not have; a fact overwritten without reading is a fact the organisation has lost.
+Across strata: `realizes` `
