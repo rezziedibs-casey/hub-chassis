@@ -51,5 +51,5 @@ record title.
 ## Already proven
 
 `hub-ledger` did this on 2026-12-31 without a spec change: `evolution.yaml` 9668 →
-4264 bytes, 13 nodes, ids and edges unchanged, `chassis/decisions/` created with 13
+4264 bytes, 14 nodes, ids and edges unchanged, `chassis/decisions/` created with 14
 record files. See `evo:d7-index-not-register` in that repo.
